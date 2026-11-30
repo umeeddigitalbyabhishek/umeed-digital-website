@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umeed Digital by Abhishek — Digital Solutions. Real Growth.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #071327;
+      --navy-2: #0d2040;
+      --royal: #1d5eff;
+      --royal-2: #0044eb;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --emerald: #10b981;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --surface: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header.navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 19, 39, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--white);
+    }
+    .brand-name { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--amber-bright); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber-bright); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-bright), #ea580c);
+      color: #071327; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+    }
+    .btn-amber:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245, 158, 11, 0.38); }
+    .btn-royal {
+      background: linear-gradient(135deg, var(--royal), var(--royal-2));
+      color: var(--white); box-shadow: 0 8px 24px rgba(29, 94, 255, 0.25);
+    }
+    .btn-royal:hover { transform: translateY(-2px); }
+    .btn-outline-light {
+      background: rgba(255,255,255,0.06); color: var(--white);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.12); }
+    .btn-outline-dark {
+      background: transparent; color: var(--navy); border: 1.5px solid var(--line);
+    }
+    .btn-outline-dark:hover { border-color: var(--royal); color: var(--royal); }
+
+    .hamburger {
+      display: none; background: none; border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); padding: 8px 12px; border-radius: 8px; font-size: 1.2rem; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(245, 158, 11, 0.18), transparent 42%),
+        radial-gradient(circle at 15% 80%, rgba(29, 94, 255, 0.28), transparent 48%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 60%, #091933 100%);
+      color: var(--white); padding: 84px 0 76px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 44px; align-items: center;
+    }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--amber-bright); font-size: 0.8rem; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); line-height: 1.1; margin-bottom: 18px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--amber-bright), #fb7185);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: rgba(255,255,255,0.82); font-size: 1.05rem; max-width: 600px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 800; color: var(--amber-bright); }
+    .stat-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.72); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px; padding: 28px; backdrop-filter: blur(12px);
+    }
+    .hero-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--white); }
+    .hero-card p.sub { font-size: 0.88rem; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+    .offer-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(29, 94, 255, 0.18));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 14px; padding: 16px; margin-bottom: 18px;
+    }
+    .offer-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--amber-bright); letter-spacing: 0.06em; }
+    .offer-price { font-size: 1.65rem; font-weight: 800; color: var(--white); margin: 4px 0; }
+    .offer-desc { font-size: 0.84rem; color: rgba(255,255,255,0.84); }
+    .mini-list { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.9); }
+    .mini-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    /* Sections */
+    section.pad { padding: 84px 0; }
+    section.alt { background: var(--surface); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .sec-tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--royal); margin-bottom: 10px;
+    }
+    .sec-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); color: var(--navy); margin-bottom: 12px; }
+    .sec-head p { color: var(--muted); font-size: 1rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    .about-box {
+      background: linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: var(--white); border-radius: 22px; padding: 34px;
+      box-shadow: 0 20px 45px rgba(7, 19, 39, 0.14);
+    }
+    .about-box .founder { color: var(--amber-bright); font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .about-box h3 { font-size: 1.55rem; margin-bottom: 14px; }
+    .about-box p { color: rgba(255,255,255,0.84); margin-bottom: 18px; font-size: 0.95rem; }
+    .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pillar {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.85rem; font-weight: 600;
+    }
+
+    /* Services */
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+    .filter-btn {
+      padding: 9px 18px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--white); color: var(--muted); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .srv-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; transition: all 0.22s ease; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .srv-card:hover { transform: translateY(-4px); border-color: rgba(29, 94, 255, 0.4); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08); }
+    .srv-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 1.25rem; font-weight: 800; margin-bottom: 16px;
+      background: rgba(29, 94, 255, 0.1); color: var(--royal);
+    }
+    .srv-card h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: 8px; }
+    .srv-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .srv-price { font-size: 0.85rem; font-weight: 800; color: var(--royal-2); }
+
+    /* Pricing */
+    .duration-bar {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      background: var(--white); padding: 8px; border-radius: 14px; border: 1px solid var(--line);
+      width: fit-content; margin: 0 auto 40px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .dur-btn {
+      padding: 10px 18px; border-radius: 10px; border: none; background: transparent;
+      font-weight: 700; font-size: 0.88rem; color: var(--muted); cursor: pointer; transition: all 0.2s;
+    }
+    .dur-btn.active {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: var(--white); box-shadow: 0 6px 16px rgba(29, 94, 255, 0.25);
+    }
+    .dur-badge {
+      display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.72rem; background: rgba(251, 191, 36, 0.25); color: var(--amber-bright);
+    }
+    .dur-btn:not(.active) .dur-badge { background: #fef3c7; color: #b45309; }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+    .plan-card {
+      background: var(--white); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; transition: all 0.22s;
+    }
+    .plan-card.popular {
+      border-color: var(--amber);
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.14);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(135deg, var(--amber-bright), #ea580c);
+      color: var(--navy); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .plan-tier { font-size: 0.8rem; font-weight: 800; color: var(--royal); text-transform: uppercase; letter-spacing: 0.05em; }
+    .plan-card h3 { font-size: 1.35rem; color: var(--navy); margin: 4px 0 8px; }
+    .plan-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .price-box { padding: 14px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); margin-bottom: 18px; }
+    .price-main { font-size: 1.9rem; font-weight: 800; color: var(--navy); }
+    .price-sub { font-size: 0.82rem; color: var(--emerald); font-weight: 700; margin-top: 2px; }
+    .plan-feats { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; font-size: 0.88rem; color: var(--ink); }
+    .plan-feats li::before { content: "• "; color: var(--royal); font-weight: 900; }
+
+    /* Rate Card Tables */
+    .rate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .rate-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+    }
+    .rate-card h4 { font-size: 1.05rem; color: var(--navy); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .rate-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem;
+    }
+    .rate-row:last-child { border-bottom: none; }
+    .rate-name { font-weight: 700; color: var(--ink); }
+    .rate-note { font-size: 0.78rem; color: var(--muted); }
+    .rate-val { font-weight: 800; color: var(--royal-2); white-space: nowrap; }
+
+    /* Process */
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .step-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+      color: var(--amber); margin-bottom: 8px;
+    }
+    .step-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 6px; }
+    .step-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* Testimonials & Blog */
+    .two-col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .testi-card, .blog-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stars { color: var(--amber); font-size: 0.95rem; margin-bottom: 10px; }
+    .testi-card p { font-size: 0.92rem; color: var(--ink); margin-bottom: 16px; font-style: italic; }
+    .testi-author { font-weight: 800; font-size: 0.9rem; color: var(--navy); }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+    .blog-tag { font-size: 0.74rem; font-weight: 800; color: var(--royal); text-transform: uppercase; margin-bottom: 8px; }
+    .blog-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+    .blog-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .link-btn {
+      background: none; border: none; color: var(--royal-2); font-weight: 800;
+      font-size: 0.88rem; cursor: pointer; text-align: left; padding: 0;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: start; }
+    .info-panel {
+      background: linear-gradient(150deg, var(--navy), var(--navy-2));
+      color: var(--white); border-radius: 20px; padding: 32px;
+    }
+    .info-panel h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .info-panel p.lead { color: rgba(255,255,255,0.78); font-size: 0.92rem; margin-bottom: 24px; }
+    .info-item { margin-bottom: 18px; }
+    .info-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber-bright); font-weight: 700; }
+    .info-val { font-size: 0.96rem; color: var(--white); margin-top: 2px; word-break: break-word; }
+
+    .form-panel {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 32px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--line);
+      font-family: inherit; font-size: 0.92rem; color: var(--ink); background: var(--white);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--royal); }
+    .form-status {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,0.76);
+      padding: 44px 0 28px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .foot-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px;
+    }
+    .foot-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 19, 39, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white); max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto;
+      border-radius: 20px; padding: 28px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px;
+      border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .modal-box h3 { font-size: 1.4rem; color: var(--navy); margin-bottom: 12px; padding-right: 36px; }
+    .modal-box p { color: var(--muted); margin-bottom: 12px; font-size: 0.95rem; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .plans-grid, .rate-grid, .two-col-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: inline-block; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column; position: absolute; top: 76px; left: 0; right: 0;
+        background: var(--navy); padding: 20px 24px; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
+      }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .services-grid, .steps-grid, .form-grid, .hero-stats, .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Umeed Digital Logo">
+          <rect width="64" height="64" rx="14" fill="#0d2040" stroke="#fbbf24" stroke-opacity="0.45"/>
+          <path d="M14 16V38C14 45.7 19.8 51 27.5 51C35.2 51 41 45.7 41 38V16" stroke="#3b82f6" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="23" y="31" width="4.5" height="11" rx="1.5" fill="#60a5fa"/>
+          <rect x="29.5" y="25" width="4.5" height="17" rx="1.5" fill="#fbbf24"/>
+          <path d="M36 44L51 19M51 19H42M51 19V28" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">UMEED DIGITAL</div>
+          <div class="brand-sub">By Abhishek • Real Growth</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing & Plans</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-amber">Free Consultation</a>
+      </div>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">🚀 Digital Solutions. Real Growth.</div>
+        <h1>Grow Smarter With <span>Performance Marketing</span> & Digital Strategy</h1>
+        <p>
+          Umeed Digital by Abhishek helps startups, local businesses in Bihar, and ambitious brands scale online
+          through high-ROI Meta & Google Ads, SEO, social media management, short-form reels, and conversion-focused websites.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-amber">Explore Plans & Pricing</a>
+          <a href="https://wa.me/918987269432?text=Hello%20Umeed%20Digital%2C%20I%20would%20like%20a%20free%20digital%20growth%20consultation." target="_blank" rel="noopener" class="btn btn-outline-light">
+            💬 WhatsApp Now
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">360°</div>
+            <div class="stat-lbl">Full-Funnel Growth & Ads</div>
+          </div>
+          <div>
+            <div class="stat-num">5-Step</div>
+            <div class="stat-lbl">Data-Driven Execution</div>
+          </div>
+          <div>
+            <div class="stat-num">Up to 15%</div>
+            <div class="stat-lbl">Multi-Month Plan Savings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Featured Growth Spotlight</h3>
+        <p class="sub">Transparent starting rates tailored to local & nationwide businesses.</p>
+        <div class="offer-box">
+          <div class="offer-tag">🔥 Business Website Offer</div>
+          <div class="offer-price">₹4,999+</div>
+          <div class="offer-desc">Up to 10 pages, mobile responsive, WhatsApp & contact form, basic SEO + free domain & hosting for 1 year*.</div>
+        </div>
+        <ul class="mini-list">
+          <li>360° Growth Package starting at ₹24,999/mo</li>
+          <li>Meta & Google Ads funnel & conversion tracking</li>
+          <li>Monthly KPI reports & continuous optimization</li>
+        </ul>
+        <a href="#pricing" class="btn btn-royal" style="width:100%;">Compare Monthly & Term Plans →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="pad" id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="sec-tag">About The Agency</span>
+        <h2>Where Strategy Meets Creativity for Measurable Results</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">
+          In today's fast-moving digital world, attention spans are short and competition is fierce. Your brand needs more than just online visibility—it needs impact, engagement, and real business outcomes.
+        </p>
+        <p style="color:var(--muted); margin-bottom:22px;">
+          Founded by <strong>Abhishek Kumar Singh</strong>, Umeed Digital by Abhishek was built on a clear belief: every business—whether a local shop in Hajipur/Bihar or a growing brand scaling nationwide—deserves a strong, ROI-focused digital presence.
+        </p>
+        <a href="#contact" class="btn btn-outline-dark">Talk to Abhishek Kumar Singh</a>
+      </div>
+
+      <div class="about-box">
+        <div class="founder">FOUNDED BY ABHISHEK KUMAR SINGH</div>
+        <h3>Your Strategic Digital Growth Partner</h3>
+        <p>We combine creative storytelling, funnel tracking, and disciplined ad optimization so you can focus on serving customers and scaling revenue.</p>
+        <div class="pillars">
+          <div class="pillar">📊 Performance-Focused</div>
+          <div class="pillar">🎯 Data-Driven Decisions</div>
+          <div class="pillar">📈 Transparent Reporting</div>
+          <div class="pillar">🧩 Customized Strategy</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="pad alt" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Our Digital Growth Services</span>
+        <h2>Flexible Solutions You Can Combine Into One Growth Engine</h2>
+        <p>Pick individual services or bundle them into a complete 3-month, 6-month, or 1-year growth plan.</p>
+      </div>
+
+      <div class="filter-bar" id="serviceFilters">
+        <button class="filter-btn active" data-filter="all">All Services (8)</button>
+        <button class="filter-btn" data-filter="ads">Paid Ads & Leads</button>
+        <button class="filter-btn" data-filter="content">Content, SEO & Local</button>
+        <button class="filter-btn" data-filter="web">Websites & 360°</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <article class="srv-card" data-cat="content">
+          <div>
+            <div class="srv-icon">📱</div>
+            <h3>Social Media Management</h3>
+            <p>Content planning, post designs, captions, reels, scheduling, audience engagement, and performance reporting.</p>
+          </div>
+          <div class="srv-price">From ₹5,999 / mo</div>
+        </article>
+
+        <article class="srv-card" data-cat="ads">
+          <div>
+            <div class="srv-icon">📣</div>
+            <h3>Meta Ads Management</h3>
+            <p>Facebook & Instagram campaigns, audience research, creative testing, retargeting, and conversion tracking.</p>
+          </div>
+          <div class="srv-price">From ₹4,999 / mo</div>
+        </article>
+
+        <article class="srv-card" data-cat="ads">
+          <div>
+            <div class="srv-icon">🔍</div>
+            <h3>Google Ads Management</h3>
+            <p>Search, Display & Performance Max campaigns, keyword research, remarketing, and ROI optimization.</p>
+          </div>
+          <div class="srv-price">From ₹5,999 / mo</div>
+        </article>
+
+        <article class="srv-card" data-cat="ads">
+          <div>
+            <div class="srv-icon">🎯</div>
+            <h3>Performance & Lead Gen</h3>
+            <p>Full-funnel strategies focused on CPL, CPA, ROAS, and qualified enquiries across Meta, Google & WhatsApp/Email.</p>
+          </div>
+          <div class="srv-price">Lead Gen from ₹6,999 / mo</div>
+        </article>
+
+        <article class="srv-card" data-cat="web">
+          <div>
+            <div class="srv-icon">💻</div>
+            <h3>Website Design & Dev</h3>
+            <p>Responsive business websites, landing pages, e-commerce stores, WhatsApp integration, and basic SEO setup.</p>
+          </div>
+          <div class="srv-price">From ₹2,999+ (Offer ₹4,999)</div>
+        </article>
+
+        <article class="srv-card" data-cat="content">
+          <div>
+            <div class="srv-icon">📈</div>
+            <h3>SEO Services</h3>
+            <p>Keyword research, on-page optimization, technical basics, local SEO, content strategy, and monthly reporting.</p>
+          </div>
+          <div class="srv-price">From ₹5,999 / mo</div>
+        </article>
+
+        <article class="srv-card" data-cat="content">
+          <div>
+            <div class="srv-icon">🎬</div>
+            <h3>Content, Reels & GBP</h3>
+            <p>Social post packs, high-retention short-form reels, and Google Business Profile optimization & review support.</p>
+          </div>
+          <div class="srv-price">GBP ₹2,999/mo • Reels ₹5,999+</div>
+        </article>
+
+        <article class="srv-card" data-cat="web">
+          <div>
+            <div class="srv-icon">⚡</div>
+            <h3>360° Digital Growth</h3>
+            <p>End-to-end social, Meta/Google ads, lead generation, reels, SEO, tracking, and dedicated growth support.</p>
+          </div>
+          <div class="srv-price">₹24,999 / mo • Premium ₹39,999 / mo</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Plans -->
+  <section class="pad" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Pricing & Growth Plans</span>
+        <h2>Monthly, 3-Month, 6-Month & 1-Year Packages</h2>
+        <p>Switch durations below to see package pricing and multi-month bundle savings automatically.</p>
+      </div>
+
+      <div class="duration-bar" id="durationBar">
+        <button class="dur-btn active" data-mult="1" data-label="Monthly">Monthly</button>
+        <button class="dur-btn" data-mult="0.95" data-months="3" data-label="3-Month Plan">3 Months <span class="dur-badge">-5%</span></button>
+        <button class="dur-btn" data-mult="0.90" data-months="6" data-label="6-Month Plan">6 Months <span class="dur-badge">-10%</span></button>
+        <button class="dur-btn" data-mult="0.85" data-months="12" data-label="1-Year Plan">1 Year <span class="dur-badge">-15%</span></button>
+      </div>
+
+      <div class="plans-grid" id="plansGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Complete Rate Card Breakdown -->
+      <div class="sec-head" style="margin-top:24px; margin-bottom:28px;">
+        <span class="sec-tag">Complete Service Rate Card</span>
+        <h3>Individual Plan Pricing Reference</h3>
+      </div>
+
+      <div class="rate-grid">
+        <div class="rate-card">
+          <h4>Social Media & Ads Management</h4>
+          <div class="rate-row">
+            <div><div class="rate-name">Social Media: Starter / Growth / Premium</div><div class="rate-note">Posts, reels, captions, scheduling & reporting</div></div>
+            <div class="rate-val">₹5,999 / ₹9,999 / ₹14,999 mo</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">Meta Ads: Starter / Growth / Scale</div><div class="rate-note">Ad spend up to 30K, 30K–75K, or 75K+ (ad spend separate)</div></div>
+            <div class="rate-val">₹4,999 / ₹7,999 / ₹12,999 mo</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">Google Ads: Starter / Growth / Scale</div><div class="rate-note">Search, Display, PMax & remarketing (ad spend separate)</div></div>
+            <div class="rate-val">₹5,999 / ₹9,999 / ₹14,999 mo</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">Lead Generation: Starter / Growth / Premium</div><div class="rate-note">Funnels, lead tracking & multi-channel enquiries</div></div>
+            <div class="rate-val">₹6,999 / ₹11,999 / ₹19,999 mo</div>
+          </div>
+        </div>
+
+        <div class="rate-card">
+          <h4>Websites, SEO, Reels & Performance</h4>
+          <div class="rate-row">
+            <div><div class="rate-name">Websites: Landing / Business Offer / E-Com</div><div class="rate-note">Business offer (₹4,999) up to 10 pages + 1-yr domain/hosting*</div></div>
+            <div class="rate-val">₹2,999+ / ₹4,999 / ₹24,999+</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">SEO Services: Basic / Growth / Advanced</div><div class="rate-note">Keywords, on-page, technical & local SEO</div></div>
+            <div class="rate-val">₹5,999 / ₹9,999 / ₹17,999 mo</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">Posts (8/12) • Reels (8/12/20) • GBP</div><div class="rate-note">Creative posts, short-form reels & Google Business Profile</div></div>
+            <div class="rate-val">₹3,999+ / ₹5,999+ / ₹2,999 mo</div>
+          </div>
+          <div class="rate-row">
+            <div><div class="rate-name">Performance Marketing: Starter / Growth / Pro</div><div class="rate-note">Full-funnel ROAS, CRO & analytics optimization</div></div>
+            <div class="rate-val">₹9,999 / ₹17,999 / ₹29,999 mo</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:16px; text-align:center;">
+        *Terms apply: Ad spend, third-party tools, domain/hosting (beyond eligible offers), and applicable taxes/GST are separate unless confirmed in writing.
+      </p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="pad alt" id="process">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">How We Work</span>
+        <h2>Our 5-Step Growth Execution Process</h2>
+        <p>Structured, measurable, and transparent from discovery to monthly optimization.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Discover</h3>
+          <p>Understand your business model, target audience, competitors, and growth goals.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Plan</h3>
+          <p>Build the right channel mix, content calendar, funnel, and campaign roadmap.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Launch</h3>
+          <p>Set up campaigns, tracking pixels, creatives, landing paths, and profiles.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Optimize</h3>
+          <p>Test creatives, refine audiences, lower cost per lead, and scale winners.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <h3>Report</h3>
+          <p>Share clear monthly insights, KPIs, and actionable next-month recommendations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="pad" id="testimonials">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Client Testimonials</span>
+        <h2>Trusted by Growing Businesses & Customers</h2>
+      </div>
+      <div class="two-col-grid">
+        <div class="testi-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"The team at Ummed Digital transformed our business's online visibility. Outstanding service and results!"</p>
+          </div>
+          <div>
+            <div class="testi-author">Shreya</div>
+            <div class="testi-role">Satisfied Customer</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"With Ummed Digital's expertise, our website traffic has remarkably increased."</p>
+          </div>
+          <div>
+            <div class="testi-author">Raj P.</div>
+            <div class="testi-role">Happy Client</div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"Amazing strategies and exceptional support! Highly recommend their services."</p>
+          </div>
+          <div>
+            <div class="testi-author">Riya</div>
+            <div class="testi-role">Verified Client</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="pad alt" id="blog">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Insights & Guides</span>
+        <h2>Latest From Umeed Digital</h2>
+      </div>
+      <div class="two-col-grid">
+        <article class="blog-card">
+          <div>
+            <div class="blog-tag">Strategy • 2026</div>
+            <h3>Why Digital Marketing is Important for Businesses in 2026</h3>
+            <p>How modern customers discover, compare, and buy from brands across search, social reels, and local map listings.</p>
+          </div>
+          <button class="link-btn" data-article="0">Read Full Article →</button>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <div class="blog-tag">Paid & Organic Growth</div>
+            <h3>7 Powerful Digital Marketing Strategies to Grow Your Business</h3>
+            <p>Combining high-intent search ads, targeted Meta funnels, local SEO, and short-form video for compounding growth.</p>
+          </div>
+          <button class="link-btn" data-article="1">Read Full Article →</button>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <div class="blog-tag">Startups & Founders</div>
+            <h3>7 Big Things a Start-Up Must Have to Succeed Online</h3>
+            <p>Essential foundations every early-stage business needs before scaling ad spend—from clear offers to conversion tracking.</p>
+          </div>
+          <button class="link-btn" data-article="2">Read Full Article →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="pad" id="contact">
+    <div class="container contact-grid">
+      <div class="info-panel">
+        <div class="badge-pill" style="margin-bottom:12px;">Free Consultation</div>
+        <h3>Ready to Grow Your Business Online?</h3>
+        <p class="lead">Reach out to discuss your goals, target audience, and the best plan for your budget.</p>
+
+        <div class="info-item">
+          <div class="info-lbl">Address</div>
+          <div class="info-val">Naka No 03, Hajipur, Vaishali (BIHAR, INDIA)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-lbl">Phone / WhatsApp</div>
+          <div class="info-val">+91-8987269432</div>
+        </div>
+        <div class="info-item">
+          <div class="info-lbl">Email</div>
+          <div class="info-val">umeeddigitalbyabhishek@gmail.com</div>
+        </div>
+        <div class="info-item">
+          <div class="info-lbl">Working Hours</div>
+          <div class="info-val">Mon–Fri • 10:00 – 17:00</div>
+        </div>
+        <div class="info-item" style="margin-bottom:0;">
+          <div class="info-lbl">Current Web Link</div>
+          <div class="info-val">686df1a73ebea.site123.me</div>
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:6px;">Request a Custom Proposal</h3>
+        <p style="color:var(--muted); font-size:0.88rem; margin-bottom:20px;">Fill out your details below and send directly via WhatsApp or submit your inquiry.</p>
+
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cname">Your Name *</label>
+              <input type="text" id="cname" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="cphone">Phone / WhatsApp *</label>
+              <input type="tel" id="cphone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="cemail">Email Address</label>
+              <input type="email" id="cemail" placeholder="you@business.com" />
+            </div>
+            <div class="form-group">
+              <label for="cplan">Interested Service / Plan</label>
+              <select id="cplan">
+                <option value="360° Growth Package (₹24,999/mo)">360° Growth Package (₹24,999/mo)</option>
+                <option value="Premium 360° (₹39,999/mo)">Premium 360° (₹39,999/mo)</option>
+                <option value="Social Media Management">Social Media Management</option>
+                <option value="Meta & Google Ads / Lead Gen">Meta & Google Ads / Lead Gen</option>
+                <option value="Business Website Offer (₹4,999+)">Business Website Offer (₹4,999+)</option>
+                <option value="SEO & Google Business Profile">SEO & Google Business Profile</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="cmsg">Business Goals / Message</label>
+              <textarea id="cmsg" rows="3" placeholder="Tell us about your business, location, and monthly goals..."></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <button type="submit" class="btn btn-royal">Submit Inquiry</button>
+            <button type="button" id="sendWaBtn" class="btn btn-amber">💬 Send on WhatsApp</button>
+          </div>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-top">
+        <div>
+          <div class="brand-name brand-font" style="color:#fff; font-size:1.1rem;">UMEED DIGITAL BY ABHISHEK</div>
+          <div style="font-size:0.84rem; color:rgba(255,255,255,0.68);">Digital Solutions. Real Growth. • Naka No 03, Hajipur, Vaishali (Bihar)</div>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.88rem;">
+          <a href="#services" style="color:rgba(255,255,255,0.8); text-decoration:none;">Services</a>
+          <a href="#pricing" style="color:rgba(255,255,255,0.8); text-decoration:none;">Pricing</a>
+          <a href="#contact" style="color:rgba(255,255,255,0.8); text-decoration:none;">Contact</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div>Copyright © 2026 Umeed Digital by Abhishek. All rights reserved.</div>
+        <div>+91-8987269432 • umeeddigitalbyabhishek@gmail.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Blog Modal -->
+  <div class="modal-backdrop" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="blog-tag" id="modalTag">ARTICLE</div>
+      <h3 id="modalTitle">Article Title</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const hamBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    hamBtn.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('mobile-open')));
+
+    // Service filter
+    const filterBtns = document.querySelectorAll('#serviceFilters .filter-btn');
+    const srvCards = document.querySelectorAll('#servicesGrid .srv-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        srvCards.forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Dynamic Pricing Plans
+    const basePlans = [
+      {
+        tier: 'Starter Growth',
+        name: 'Local Presence & Leads',
+        desc: 'Ideal for local businesses & startups building steady online visibility and enquiries.',
+        monthlyBase: 13997, // Social Starter 5999 + Meta Starter 4999 + GBP 2999
+        popular: false,
+        features: [
+          'Social Media Management (Starter)',
+          'Meta Ads Management (Starter, ad spend extra)',
+          'Google Business Profile optimization & posts',
+          'Monthly KPI & performance report'
+        ]
+      },
+      {
+        tier: '360° Growth Package',
+        name: 'Full-Funnel Growth',
+        desc: 'Most Popular all-in-one package across social, paid ads, leads, reels & retargeting.',
+        monthlyBase: 24999,
+        popular: true,
+        features: [
+          'Social Media + Meta Ads + Google Ads',
+          'Lead Generation + Content & Short-Form Reels',
+          'Conversion tracking & audience retargeting',
+          'Monthly strategy insights & reporting'
+        ]
+      },
+      {
+        tier: 'Premium 360°',
+        name: 'Scale & Authority Suite',
+        desc: 'Comprehensive multi-channel growth with SEO, web support & dedicated priority care.',
+        monthlyBase: 39999,
+        popular: false,
+        features: [
+          'Everything in 360° Growth + SEO & CRO',
+          'Website / landing-page conversion support',
+          'High-volume content, reels & funnel scaling',
+          'Dedicated support & detailed analytics'
+        ]
+      }
+    ];
+
+    let currentMult = 1;
+    let currentMonths = null;
+    let currentLabel = 'Monthly';
+
+    const plansGrid = document.getElementById('plansGrid');
+    const durBtns = document.querySelectorAll('#durationBar .dur-btn');
+
+    function fmtINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function renderPlans() {
+      plansGrid.innerHTML = basePlans.map(plan => {
+        const effMonthly = plan.monthlyBase * currentMult;
+        const totalAmt = currentMonths ? effMonthly * currentMonths : effMonthly;
+        const savedPerMonth = plan.monthlyBase - effMonthly;
+        const savedTotal = currentMonths ? savedPerMonth * currentMonths : 0;
+
+        const mainDisplay = currentMonths
+          ? `${fmtINR(totalAmt)} <span style="font-size:0.9rem; font-weight:600; color:var(--muted);">/ ${currentMonths} mos</span>`
+          : `${fmtINR(effMonthly)} <span style="font-size:0.9rem; font-weight:600; color:var(--muted);">/ mo</span>`;
+
+        const subDisplay = currentMonths
+          ? `${fmtINR(effMonthly)}/mo effective • Save ${fmtINR(savedTotal)} (${Math.round((1 - currentMult) * 100)}% off)`
+          : `Standard monthly rate • Switch to 3M/6M/1Y to save up to 15%`;
+
+        const waMsg = encodeURIComponent(
+          `Hello Umeed Digital by Abhishek, I'm interested in the "${plan.tier} (${plan.name})" on the ${currentLabel} (${currentMonths ? 'Total: ' + fmtINR(totalAmt) + ', ' + fmtINR(effMonthly) + '/mo' : fmtINR(effMonthly) + '/mo'}). Please share next steps.`
+        );
+
+        return `
+          <div class="plan-card ${plan.popular ? 'popular' : ''}">
+            ${plan.popular ? '<div class="pop-tag">Most Popular</div>' : ''}
+            <div>
+              <div class="plan-tier">${plan.tier}</div>
+              <h3>${plan.name}</h3>
+              <p class="plan-desc">${plan.desc}</p>
+              <div class="price-box">
+                <div class="price-main">${mainDisplay}</div>
+                <div class="price-sub">${subDisplay}</div>
+              </div>
+              <ul class="plan-feats">
+                ${plan.features.map(f => `<li>${f}</li>`).join('')}
+              </ul>
+            </div>
+            <a href="https://wa.me/918987269432?text=${waMsg}" target="_blank" rel="noopener" class="btn ${plan.popular ? 'btn-amber' : 'btn-royal'}" style="width:100%;">
+              Select Plan on WhatsApp →
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    durBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        durBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMult = parseFloat(btn.dataset.mult);
+        currentMonths = btn.dataset.months ? parseInt(btn.dataset.months, 10) : null;
+        currentLabel = btn.dataset.label;
+        renderPlans();
+      });
+    });
+
+    renderPlans();
+
+    // Blog modal
+    const articles = [
+      {
+        tag: 'Strategy • 2026',
+        title: 'Why Digital Marketing is Important for Businesses in 2026',
+        body: [
+          'Customers today research products, check Google Business Profiles, watch short-form reels, and compare offers online before ever calling or visiting a store.',
+          'Relying only on word-of-mouth limits growth. Combining local search visibility, targeted Meta & Google ads, and consistent social proof helps businesses attract ready-to-buy customers every day.',
+          'At Umeed Digital by Abhishek, we align every campaign with measurable metrics like qualified leads, cost per enquiry, and return on ad spend.'
+        ]
+      },
+      {
+        tag: 'Paid & Organic Growth',
+        title: '7 Powerful Digital Marketing Strategies to Grow Your Business',
+        body: [
+          '1. Capture high-intent buyers with Google Search & Performance Max campaigns.',
+          '2. Build demand and retarget visitors with structured Meta (Facebook & Instagram) ad funnels.',
+          '3. Dominate local map searches through active Google Business Profile updates and reviews.',
+          '4. Invest in SEO for compounding organic traffic over 3 to 12 months, paired with short-form reels, landing page conversion optimization, and WhatsApp/email follow-ups.'
+        ]
+      },
+      {
+        tag: 'Startups & Founders',
+        title: '7 Big Things a Start-Up Must Have to Succeed Online',
+        body: [
+          'Before scaling ad spend, startups need a clear value proposition, a fast mobile-friendly landing page or website, and proper conversion tracking.',
+          'Consistent branding across social channels, responsive lead follow-up, and weekly/monthly data reviews turn traffic into sustainable revenue.'
+        ]
+      }
+    ];
+
+    const modal = document.getElementById('blogModal');
+    const modalClose = document.getElementById('modalClose');
+    document.querySelectorAll('[data-article]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const art = articles[parseInt(btn.dataset.article, 10)];
+        document.getElementById('modalTag').textContent = art.tag;
+        document.getElementById('modalTitle').textContent = art.title;
+        document.getElementById('modalBody').innerHTML = art.body.map(p => `<p>${p}</p>`).join('');
+        modal.classList.add('open');
+      });
+    });
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Inquiry form
+    const form = document.getElementById('inquiryForm');
+    const statusBox = document.getElementById('formStatus');
+    const waBtn = document.getElementById('sendWaBtn');
+
+    function buildInquiryText() {
+      const n = document.getElementById('cname').value.trim() || 'Not provided';
+      const p = document.getElementById('cphone').value.trim() || 'Not provided';
+      const e = document.getElementById('cemail').value.trim() || 'Not provided';
+      const pl = document.getElementById('cplan').value;
+      const m = document.getElementById('cmsg').value.trim() || 'Looking for growth proposal.';
+      return `Hello Umeed Digital by Abhishek,%0AName: ${encodeURIComponent(n)}%0APhone: ${encodeURIComponent(p)}%0AEmail: ${encodeURIComponent(e)}%0APlan: ${encodeURIComponent(pl)}%0AGoals: ${encodeURIComponent(m)}`;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nameVal = document.getElementById('cname').value.trim();
+      statusBox.style.display = 'block';
+      statusBox.textContent = `Thank you, ${nameVal}! Your inquiry details are ready. Click "Send on WhatsApp" to message Abhishek directly at +91-8987269432 or email umeeddigitalbyabhishek@gmail.com.`;
+    });
+
+    waBtn.addEventListener('click', () => {
+      window.open(`https://wa.me/918987269432?text=${buildInquiryText()}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
