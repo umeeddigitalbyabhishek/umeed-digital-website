@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umeed Digital by Abhishek | Digital Solutions. Real Growth.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #060b19;
+      --bg-card: #0e162e;
+      --brand-blue: #007bff;
+      --brand-orange: #ff8c00;
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(6, 11, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      height: 54px;
+      width: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brand-orange);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span {
+      color: var(--brand-orange);
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--brand-orange);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-blue), #0056b3);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.35);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--brand-orange), #e06d00);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 5rem 6%;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 140, 0, 0.15);
+      color: var(--brand-orange);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 140, 0, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--brand-blue), var(--brand-orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      text-align: center;
+    }
+
+    .hero-visual img.banner-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Services Section */
+    .section {
+      padding: 4.5rem 6%;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--brand-blue);
+    }
+
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Your Logo -->
+  <header>
+    <a href="#" class="logo-wrap">
+      <!-- Make sure your uploaded logo file in GitHub is named logo.png -->
+      <img src="logo.png" alt="Umeed Digital by Abhishek Logo">
+      <div class="logo-text">UMEED <span>DIGITAL</span></div>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">Why Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn-primary btn-orange">Get Free Quote</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="badge">DIGITAL SOLUTIONS. REAL GROWTH.</span>
+      <h1>Scale Your Business Online with <span>Umeed Digital</span></h1>
+      <p>From high-converting websites and Google Business optimization to performance marketing—we help local and growing brands turn clicks into loyal customers.</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#contact" class="btn-primary">Start Your Project</a>
+        <a href="#services" class="btn-primary" style="background: rgba(255,255,255,0.08);">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="banner-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Digital Marketing Analytics Dashboard">
+    </div>
+  </section>
+
+  <!-- Services Section with Images -->
+  <section id="services" class="section">
+    <div class="section-title">
+      <h2>Our Core Services</h2>
+      <p>Tailored digital strategies built for measurable ROI</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=700&q=80" alt="Website Design and Development">
+        <div class="card-body">
+          <h3>Website Design & Development</h3>
+          <p>Fast, mobile-responsive websites designed to showcase your brand and capture leads 24/7.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Performance Marketing & Ads">
+        <div class="card-body">
+          <h3>Performance Marketing (Meta & Google Ads)</h3>
+          <p>Targeted ad campaigns engineered to maximize leads, calls, and sales within your budget.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?auto=format&fit=crop&w=700&q=80" alt="Local SEO & Social Media">
+        <div class="card-body">
+          <h3>Local SEO & Social Media Growth</h3>
+          <p>Rank higher on Google Maps and build an engaging social presence that earns customer trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-box">
+      <div>
+        <img src="logo.png" alt="Umeed Digital Logo" style="width: 110px; border-radius: 50%; margin-bottom: 1rem; border: 2px solid var(--brand-orange);">
+        <h2>Ready to Grow Your Brand?</h2>
+        <p style="color: var(--text-muted); margin: 1rem 0;">Fill out the form or reach out directly for a custom 3-month, 6-month, or 1-year growth plan.</p>
+        <p><strong>Founder:</strong> Abhishek Kumar Singh</p>
+        <p><strong>Agency:</strong> Umeed Digital by Abhishek</p>
+      </div>
+      <form class="contact-form" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="WhatsApp / Phone Number" required>
+        <select name="service">
+          <option value="Website Development">Website Design & Development</option>
+          <option value="Performance Marketing">Meta / Google Ads</option>
+          <option value="Local SEO & GMB">Google Business Profile & SEO</option>
+          <option value="Full Digital Package">Complete Growth Package</option>
+        </select>
+        <textarea name="message" rows="3" placeholder="Tell us about your business goals..."></textarea>
+        <button type="submit" class="btn-primary btn-orange" style="width: 100%;">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Umeed Digital by Abhishek. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
